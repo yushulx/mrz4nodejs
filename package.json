@@ -1,6 +1,6 @@
 {
   "name": "mrz4nodejs",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "Node.js MRZ (passport, ID card, visa) scanner built on Dynamsoft Capture Vision - pure JavaScript, no native build step.",
   "keywords": [
     "MRZ",
