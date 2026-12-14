@@ -21,25 +21,37 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    # Trusted publishing: npm trusts this workflow through OIDC, so there is no
+    # NODE_AUTH_TOKEN anywhere. `id-token: write` is what lets npm mint the
+    # short-lived credential, and `npm publish` attaches provenance by itself.
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          registry-url: https://registry.npmjs.org/
 
-      # Fails fast with a readable message when the token is missing or expired,
-      # instead of the cryptic `E404 Not Found - PUT` npm returns later on.
-      - name: Verify npm credentials
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.npm_token || secrets.NPM_TOKEN }}
+      # setup-node's Node 22 ships npm 10; trusted publishing needs >= 11.5.1.
+      # No `registry-url`: that would write an .npmrc pointing at
+      # ${NODE_AUTH_TOKEN}, which does not exist here and would shadow OIDC.
+      - name: Upgrade npm
         run: |
-          npm whoami
-          npm view "$(node -p "require('./package.json').name")" name
+          npm install -g npm@latest
+          npm --version
+
+      # Replaces the old `npm whoami` guard: with OIDC there is no token to
+      # verify, but a tag that disagrees with package.json must never publish.
+      - name: Check the tag matches package.json
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if [ "v$VERSION" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::tag $GITHUB_REF_NAME does not match package.json v$VERSION"
+            exit 1
+          fi
 
       - name: Publish
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.npm_token || secrets.NPM_TOKEN }}
         run: |
           NAME=$(node -p "require('./package.json').name")
           VERSION=$(node -p "require('./package.json').version")
