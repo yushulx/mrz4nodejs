@@ -60,7 +60,7 @@ also accept raw buffers).
 
 ```
 Dynamsoft Capture Vision (Node) - MRZ command-line scanner
-SDK version  : js:3.6.4002.20261019;cpp:3.6.40.9167
+SDK version  : js:3.6.6000.20261214;cpp:3.6.60.9515
 Template     : ReadPassportAndId
 
 File: ../../images/1.png

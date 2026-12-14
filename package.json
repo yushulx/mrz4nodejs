@@ -35,8 +35,8 @@
     "test": "node test.js"
   },
   "dependencies": {
-    "dynamsoft-capture-vision-for-node": "3.6.4003",
-    "dynamsoft-capture-vision-for-node-model": "3.6.4000"
+    "dynamsoft-capture-vision-for-node": "3.6.6000",
+    "dynamsoft-capture-vision-for-node-model": "3.6.6000"
   },
   "devDependencies": {
     "@types/node": "^20.14.2",

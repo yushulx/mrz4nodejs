@@ -151,7 +151,7 @@ Basic steps:
 - **Errors are reported.** Failures (invalid license, unreadable file) reject the promise. Older versions
   resolved with an empty array.
 - **`getVersionNumber()`** returns the version string reported by the SDK itself, e.g.
-  `js:3.6.4002.20261019;cpp:3.6.40.9167` (Dynamsoft did not bump the JS prefix in 3.6.4003).
+  `js:3.6.6000.20261214;cpp:3.6.60.9515`.
 - **Decoding runs in worker threads** managed by the SDK, so it never blocks the event loop. The worker pool
   is shut down shortly after the last decode, which lets short-lived scripts exit on their own.
 
